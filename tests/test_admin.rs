@@ -138,7 +138,7 @@ async fn test_topics() {
         };
         let expected_entry2 = ConfigEntry {
             name: "max.message.bytes".into(),
-            value: Some("1000012".into()),
+            value: Some("1048588".into()),
             source: ConfigSource::Default,
             is_read_only: false,
             is_default: true,
