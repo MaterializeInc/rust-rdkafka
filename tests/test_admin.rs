@@ -328,11 +328,19 @@ async fn test_delete_records() {
         .await
         .expect("topic creation failed");
 
-    // Ensure that the topic begins with low and high water marks of 0.
-    let (lo, hi) = producer
-        .client()
-        .fetch_watermarks(&topic, 0, timeout)
-        .unwrap();
+    // Ensure that the topic begins with low and high water marks of 0. The
+    // new topic may not be known to the broker's metadata yet, so retry.
+    let mut backoff = ExponentialBackoff::default();
+    backoff.max_elapsed_time = Some(Duration::from_secs(5));
+    let (lo, hi) = (|| {
+        let watermarks = producer
+            .client()
+            .fetch_watermarks(&topic, 0, timeout)
+            .map_err(|e| e.to_string())?;
+        Ok(watermarks)
+    })
+    .retry(&mut backoff)
+    .unwrap();
     assert_eq!(lo, 0);
     assert_eq!(hi, 0);
 
