@@ -84,6 +84,10 @@ impl GroupInfo {
 
     /// Returns the members of the group.
     pub fn members(&self) -> &[GroupMemberInfo] {
+        // librdkafka returns a null pointer for a group without members.
+        if self.0.members.is_null() {
+            return &[];
+        }
         unsafe {
             slice::from_raw_parts(
                 self.0.members as *const GroupMemberInfo,
@@ -149,6 +153,9 @@ impl GroupList {
 
     /// Returns all the groups in the list.
     pub fn groups(&self) -> &[GroupInfo] {
+        if self.0.groups.is_null() {
+            return &[];
+        }
         unsafe {
             slice::from_raw_parts(self.0.groups as *const GroupInfo, self.0.group_cnt as usize)
         }

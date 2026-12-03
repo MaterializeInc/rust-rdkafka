@@ -30,7 +30,7 @@ run_with_valgrind() {
 
 git submodule update --init
 cargo test --no-run
-docker-compose up -d
+docker compose up -d --wait
 
 # Run unit tests.
 
