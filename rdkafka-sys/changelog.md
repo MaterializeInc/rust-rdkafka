@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+* Upgrade to librdkafka v2.15.1.
+
+* Add the error codes that librdkafka added since v2.5.0 to
+  `RDKafkaErrorCode`: `DestroyBroker`, `InconsistentTopicId`,
+  `MismatchedEndpointType`, `UnsupportedEndpointType`, `UnknownControllerId`,
+  `InvalidRegistration`, `TransactionAbortable`, `InvalidRecordState`,
+  `ShareSessionNotFound`, `InvalidShareSessionEpoch`, `FencedStateEpoch`,
+  `InvalidVoterKey`, `DuplicateVoter`, `VoterNotFound`,
+  `InvalidRegularExpression`, `RebootstrapRequired`, `StreamsInvalidTopology`,
+  `StreamsInvalidTopologyEpoch`, `StreamsTopologyFenced` and
+  `ShareSessionLimitReached`.
+
+* Regenerate the bindings against librdkafka v2.15.1.
+
 ## v4.3.0+1.9.2 (2022-10-29)
 
 * Upgrade to librdkafka v1.9.2.
