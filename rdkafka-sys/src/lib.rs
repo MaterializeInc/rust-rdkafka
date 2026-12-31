@@ -75,6 +75,10 @@
 //!     statically links against its own bundled version of liblz4. Due to
 //!     limitations with lz4-sys, it is not yet possible to dynamically link
 //!     against the system's version of liblz4.
+//!   * The **`rust-codecs`** feature uses Rust implementations of gzip, Snappy
+//!     and LZ4 instead of zlib and librdkafka's bundled C code. It implies
+//!     `cmake-build` and overrides `libz` and `external-lz4`. The LZ4 encoder
+//!     ignores the compression level.
 //!
 //! All features are disabled by default unless noted otherwise above. The build
 //! process is defined in [`build.rs`].
@@ -120,6 +124,8 @@ extern crate lz4_sys;
     clippy::all
 )]
 pub mod bindings;
+#[cfg(feature = "rust-codecs")]
+mod codecs;
 pub mod helpers;
 pub mod types;
 

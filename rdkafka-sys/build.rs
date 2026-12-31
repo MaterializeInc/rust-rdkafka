@@ -208,7 +208,12 @@ fn build_librdkafka() {
         // harm to always using "lib" here.
         .define("CMAKE_INSTALL_LIBDIR", "lib");
 
-    if env::var("CARGO_FEATURE_LIBZ").is_ok() {
+    let rust_codecs = env::var("CARGO_FEATURE_RUST_CODECS").is_ok();
+    config.define("WITH_RUST_CODECS", if rust_codecs { "1" } else { "0" });
+
+    if rust_codecs {
+        // librdkafka enables gzip support by itself, without zlib.
+    } else if env::var("CARGO_FEATURE_LIBZ").is_ok() {
         config.define("WITH_ZLIB", "1");
         config.register_dep("z");
         if let Ok(z_root) = env::var("DEP_Z_ROOT") {
@@ -261,7 +266,7 @@ fn build_librdkafka() {
         config.define("WITH_ZSTD", "0");
     }
 
-    if env::var("CARGO_FEATURE_EXTERNAL_LZ4").is_ok() {
+    if env::var("CARGO_FEATURE_EXTERNAL_LZ4").is_ok() && !rust_codecs {
         config.define("ENABLE_LZ4_EXT", "1");
         config.register_dep("lz4");
     } else {
